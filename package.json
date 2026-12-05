@@ -1,0 +1,98 @@
+{
+  "name": "encrypted-text",
+  "displayName": "Encrypted Text",
+  "description": "Securely store and open encrypted text files inside VS Code (AES-256-GCM).",
+  "version": "0.1.0",
+  "publisher": "srlabs",
+  "homepage": "https://encrypted-text.srlabs.my.id",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:encryptedText.editor",
+    "onCommand:encryptedText.configureSecretKey"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "encryptedText.configureSecretKey",
+        "title": "Encrypted Text: Configure Secret Key"
+      },
+      {
+        "command": "encryptedText.changeSecretKey",
+        "title": "Encrypted Text: Change Secret Key"
+      },
+      {
+        "command": "encryptedText.newEncryptedFile",
+        "title": "Encrypted Text: New Encrypted File"
+      },
+      {
+        "command": "encryptedText.openEncryptedFile",
+        "title": "Encrypted Text: Open Encrypted File"
+      },
+      {
+        "command": "encryptedText.lockFile",
+        "title": "Encrypted Text: Lock File"
+      },
+      {
+        "command": "encryptedText.encryptExistingFile",
+        "title": "Encrypted Text: Encrypt Existing File"
+      },
+      {
+        "command": "encryptedText.decryptExportFile",
+        "title": "Encrypted Text: Decrypt/Export File"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "encryptedText.editor",
+        "displayName": "Encrypted Text Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.enc"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "encryptedText.encryptExistingFile",
+          "when": "!explorerResourceIsFolder"
+        },
+        {
+          "command": "encryptedText.decryptExportFile",
+          "when": "resourceExtname == .enc"
+        },
+        {
+          "command": "encryptedText.lockFile",
+          "when": "resourceExtname == .enc"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --format=cjs --sourcemap",
+    "watch": "npm run compile -- --watch",
+    "package": "npm run compile -- --minify && vsce package",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.1"
+  }
+}
